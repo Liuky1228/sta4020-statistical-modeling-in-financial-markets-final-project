@@ -388,9 +388,9 @@ The report is deliberately explicit about what the results do and do not show:
 - **Sharpe intervals include zero.** The main paired Sharpe difference versus 1/N
   is [-0.238, 0.546]. The linear-control and window comparisons also have intervals
   that include zero.
-- **A plain sample-covariance MVO baseline is not reported.** The risk comparison
-  focuses on GARCH-family models and the 1/N benchmark rather than a
-  sample-covariance portfolio.
+- **The risk comparison focuses on GARCH-family models and 1/N.** A plain
+  sample-covariance MVO baseline is left for future work rather than reported in
+  the main tables.
 
 These caveats are part of the project’s conclusion, not footnotes to hide.
 
