@@ -1,0 +1,15 @@
+{
+  "parameter_window_sessions": 1260,
+  "burn_in_sessions": 252,
+  "refit": "quarterly",
+  "company_penalties": [0.001, 0.01],
+  "persistence_max": 0.995,
+  "industry_intercept_penalty": 0.01,
+  "dynamics_penalty": 0.0005,
+  "optimizer_maxiter": 350,
+  "optimizer_gtol": 0.00002,
+  "optimizer_ftol": 0.00000002,
+  "negative_second_moment": "industry pooled GARCH innovations at quarterly fit cutoff, previous-member observations; missing shocks use conditional expectation",
+  "selection": "2018-2019 daily stock QLIKE only, no OOS selection",
+  "model": "h=(1-p)tau + p*w_alpha*eps2 + p*w_gamma*eps2_negative/kappa + p*w_beta*h_previous; weights softmax, tau=exp(industry+company)"
+}

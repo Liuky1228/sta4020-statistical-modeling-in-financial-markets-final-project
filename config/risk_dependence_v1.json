@@ -1,0 +1,11 @@
+{
+  "version": "constant_correlation_20261110",
+  "shrinkage_target": "constant correlation with the historical latent matrix's mean off-diagonal correlation",
+  "reason": "Identity shrinkage suppressed common market risk in 2018-2019 development-only reference VaR tests",
+  "selection": "Re-select shrinkage and even Student degrees of freedom using 2018-2019 one-day pseudo-copula log score",
+  "primary_OOS_tail_results_used_for_revision": false,
+  "return_forecasts_or_strategy_performance_used": false,
+  "validation_identity_VaR95_exceedance_rate": 0.17391304347826086,
+  "validation_identity_VaR99_exceedance_rate": 0.10351966873706005,
+  "validation_identity_days": 483
+}

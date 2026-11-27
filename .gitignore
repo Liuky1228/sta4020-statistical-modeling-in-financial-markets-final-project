@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+.venv*/
+.uv-cache*/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large data and generated artifacts
+data/
+output/return_v1/
+output/risk_v1/
+output/portfolio_v1/
+output/figure_atlas_20261110/
+output/.matplotlib_report/
+outputs/**/*.zip
+outputs/**/*.xlsx
+outputs/**/*.csv
+outputs/**/*.png
+
+# Submission policy: only the final report PDF is included
+*.docx
+*.pdf
+!report/sta_model_in_fin_market_report.pdf
+
+# Local archives / snapshots
+*.zip
+*.7z
+*.tar
+*.tar.gz

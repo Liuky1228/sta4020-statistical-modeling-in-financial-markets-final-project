@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\DeclareMathSizes{12}{12}{8}{6}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\pagestyle{empty}
+\hoffset=-1in
+\voffset=-1in
+\newbox\equationbox
+\newdimen\equationwidth
+\newdimen\equationheight
+\newcommand{\eqpage}[1]{%
+  \setbox\equationbox=\hbox{\fontsize{12}{15}\selectfont$\displaystyle #1$}%
+  \equationwidth=\dimexpr\wd\equationbox+6bp\relax
+  \equationheight=\dimexpr\ht\equationbox+\dp\equationbox+6bp\relax
+  \shipout\vbox{\special{papersize=\the\equationwidth,\the\equationheight}%
+    \kern3bp\hbox{\kern3bp\box\equationbox}}%
+}
+\begin{document}
+% Equation 1
+\eqpage{\begin{aligned}
+X_{i,t}&=(x_{i,t-125},\ldots,x_{i,t}), \\
+Y_{i,t}&=\dfrac{C^{\mathrm{adj}}_{i,t+22}}{C^{\mathrm{adj}}_{i,t+1}}-1.
+\end{aligned}}
+% Equation 2
+\eqpage{\begin{aligned}
+\widetilde x_{i,s,j}&=\mathrm{clip}\!\left(\dfrac{x_{i,s,j}-m_j}{s_j},-8,8\right), \\
+M_{i,s,j}&=\mathbb{I}\{x_{i,s,j}\ \mathrm{missing}\}.
+\end{aligned}}
+% Equation 3
+\eqpage{\begin{aligned}
+R_h&=q_{t+h+1}-q_{t+1}, \\
+V_h&=\mathrm{sd}\!\left(q_j-q_{j-1}: j=t+2,\ldots,t+h+1\right).
+\end{aligned}}
+% Equation 4
+\eqpage{\begin{aligned}
+M_h&=\max_{t+1\leq a\leq b\leq t+h+1}(q_a-q_b), \\
+E_h&=R_h-\sum_{j=t+2}^{t+h+1} m_j.
+\end{aligned}}
+% Equation 5
+\eqpage{\begin{aligned}
+\mathcal{L}_{1,y}(B,b)&=\sum_{(i,t)\in\mathcal{T}^{(1)}_y}\left\Vert v_{i,t}-B^\top\widetilde{x}_{i,t}-b\right\Vert_2^2+20\,\Vert B\Vert_F^2, \\
+(\widehat B_y,\widehat b_y)&=\argmin_{B,b}\;\mathcal{L}_{1,y}(B,b).
+\end{aligned}}
+% Equation 6
+\eqpage{P_{i,t}=\left[\mathrm{clip}\!\left(\dfrac{\widehat v_{i,t}-m_v}{s_v},-8,8\right),\quad \log\max\!\left(\dfrac{\widehat\sigma_{v,y(t)}}{s_v},10^{-4}\right)\right].}
+% Equation 7
+\eqpage{\begin{gathered}
+Q=UW_Q,\qquad K=UW_K,\qquad V=UW_V, \\
+\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\!\left(\dfrac{QK^\top}{\sqrt{d_k}}\right)V.
+\end{gathered}}
+% Equation 8
+\eqpage{\begin{gathered}
+z=\mathrm{sg}[T_{\bar\theta}(X^+)],\qquad a=\mathrm{sg}[A_{\bar\phi}(P)],\qquad d=z-a, \\
+h=T_\theta(X),\qquad u=F_\psi([h,a]).
+\end{gathered}}
+% Equation 9
+\eqpage{\begin{aligned}
+\mathcal{L}_{A}&=\left\Vert A_\phi(P)-z\right\Vert_2^2, \\
+\mathcal{L}_{R}&=\left\Vert u-\mathrm{clip}\!\left(\dfrac{d-m_d}{s_d},-8,8\right)\right\Vert_2^2.
+\end{aligned}}
+% Equation 10
+\eqpage{\begin{gathered}
+\bar\theta\leftarrow 0.996\bar\theta+0.004\theta,\qquad \bar\phi\leftarrow 0.99\bar\phi+0.01\phi, \\
+\widehat\Delta=m_d+s_d\odot u.
+\end{gathered}}
+% Equation 11
+\eqpage{D_{i,t}=[\ \overline{\widetilde X}_{i,t}^{\,(40)},\ P_{i,t}^{(16)},\ a_{i,t}^{(128)},\ \widehat\Delta_{i,t}^{(128)}\ ].}
+% Equation 12
+\eqpage{g_\omega(D)=w_2^\top\mathrm{Dropout}(\mathrm{GELU}(W_1\mathrm{LN}(D)+b_1))+b_2.}
+% Equation 13
+\eqpage{\begin{aligned}
+\widehat Y_{i,t}&=m_Y+s_Yg_\omega(D_{i,t}), \\
+\mathcal{L}_3&=\dfrac{1}{|\mathcal{D}|}\sum_{t\in\mathcal{D}}\dfrac{1}{N_t}\sum_{i=1}^{N_t}\left(g_\omega(D_{i,t})-\dfrac{Y_{i,t}-m_Y}{s_Y}\right)^2.
+\end{aligned}}
+% Equation 14
+\eqpage{\begin{aligned}
+r_{i,s}&=\sqrt{h_{i,s}}\,\varepsilon_{i,s}, \\
+\tau_{i,s}&=\exp\!\left\{\mathrm{clip}(a_g+\theta^\top z_{i,s-1},-12,12)\right\}.
+\end{aligned}}
+% Equation 15
+\eqpage{h_{i,s}=(1-\alpha_g-\beta_g)\tau_{i,s}+\alpha_g r_{i,s-1}^2+\beta_g h_{i,s-1},\qquad \alpha_g+\beta_g<0.995.}
+% Equation 16
+\eqpage{\min_{a,\alpha,\beta,\theta}\;\dfrac{1}{2|\mathcal{D}|}\sum_{s\in\mathcal{D}}\dfrac{1}{N_s}\sum_{i=1}^{N_s}\left[\log h_{i,s}+\dfrac{r_{i,s}^2}{h_{i,s}}\right]+\mathcal{P}(a,\alpha,\beta,\theta).}
+% Equation 17
+\eqpage{\begin{aligned}
+h_{i,s}&=(1-p_g)\tau_{i,s}+p_g\left[a_g^*r_{i,s-1}^2 + b_g^*h_{i,s-1}\right. \\
+&\qquad\left.{}+\dfrac{c_g^*r_{i,s-1}^2}{\kappa_g}\,\mathbb{I}\{r_{i,s-1}<0\}\right].
+\end{aligned}}
+% Equation 18
+\eqpage{\begin{gathered}
+R^0_{ij}=\sin\!\left(\dfrac{\pi\widehat\tau_{ij}}{2}\right),\qquad R=\mathrm{CorrPSD}(0.25R^0+0.75R^{\mathrm{cc}}), \\
+Z\sim t_{30}(0,R),\qquad U_i=T_{30}(Z_i).
+\end{gathered}}
+% Equation 19
+\eqpage{\begin{gathered}
+R_i^{(b)}=\exp\!\left(\sum_{j=2}^{22}r_{i,t+j}^{(b)}\right)-1, \\
+\Sigma=\mathrm{Cov}_b(R^{(b)}),\qquad L_b(w)=-w^\top(R^{(b)}-\overline{R}).
+\end{gathered}}
+% Equation 20
+\eqpage{\begin{aligned}
+\mathrm{VaR}_q(L)&=F_L^{-1}(q), \\
+\mathrm{ES}_q(L)&=\min_v\left[v+\dfrac{\mathbb{E}[(L-v)_+]}{1-q}\right].
+\end{aligned}}
+% Equation 21
+\eqpage{G(x\mid L>u)=1-(1+\xi x/\beta)^{-1/\xi},\quad x\geq0,\quad 1+\xi x/\beta>0.}
+% Equation 22
+\eqpage{\begin{gathered}
+H_{i,1}=h_{i,t+1\mid t},\qquad H_{i,k+1}=(1-p_i)\tau_{i,t}+p_i H_{i,k}, \\
+p_i=\alpha_g+\beta_g\quad\mathrm{or}\quad p_i=p_g.
+\end{gathered}}
+% Equation 23
+\eqpage{\begin{aligned}
+R_i^{(b)}&=\exp\!\left(\sum_{k=1}^{21}\sqrt{H_{i,k+1}}\,u_{i,b+k-1}\right)-1, \\
+\Sigma_t&=0.85S_R+0.15D_R C_\rho D_R+10^{-10}I.
+\end{aligned}}
+% Equation 24
+\eqpage{\begin{aligned}
+\widehat b&=\max\!\left(0,\dfrac{\sum_{t\in\mathcal{D}_{\mathrm{dev}}}\mathrm{Cov}_i(\widehat Y_{i,t},Y_{i,t})}{\sum_{t\in\mathcal{D}_{\mathrm{dev}}}\mathrm{Var}_i(\widehat Y_{i,t})}\right), \\
+\mu_{i,t}&=\widehat b\,\mathrm{clip}(\widehat Y_{i,t}-\overline{\widehat Y}_t,\,-5s_t,\,5s_t).
+\end{aligned}}
+% Equation 25
+\eqpage{\max_w\ \mu_t^\top w-\frac{\lambda}{2}w^\top\Sigma_t w-0.001\Vert w-w^-\Vert_1-10\eta.}
+% Equation 26
+\eqpage{\begin{gathered}
+\sum_i w_i=1,\qquad 0\leq\ell\leq w\leq u, \\
+Gw\leq\max(Gw^{\mathrm{EW}}+0.10,G\ell),\qquad \eta\geq0.
+\end{gathered}}
+% Equation 27
+\eqpage{\mathrm{ES}_{.95}[-w^\top(R-\overline{R})]\leq1.25\,\mathrm{ES}^{\mathrm{GARCH}}_{.95}(w^{\mathrm{EW}})+\eta.}
+% Equation 28
+\eqpage{V_t(w)=\rho\left(\sum_i w_i\sqrt{h_{i,t+1}}\right)^2+(1-\rho)\sum_i w_i^2h_{i,t+1}.}
+% Equation 29
+\eqpage{\begin{aligned}
+V_t^{\mathrm{NAV}}&=B_t+\sum_i n_{i,t}P^{\mathrm{mark}}_{i,t}+E_t^{\mathrm{rights}}, \\
+R_t^{\mathrm{net}}&=\dfrac{V_t^{\mathrm{NAV}}}{V_{t-1}^{\mathrm{NAV}}}-1.
+\end{aligned}}
+% Equation 30
+\eqpage{\mathrm{IC}_t=\mathrm{Corr}_i(\widehat Y_{i,t},Y_{i,t}),\qquad \overline{\mathrm{IC}}=\frac{1}{D}\sum_{t=1}^D\mathrm{IC}_t.}
+% Equation 31
+\eqpage{\mathrm{QLIKE}_{i,s}=\log h_{i,s}+\dfrac{r_{i,s}^{2}}{h_{i,s}}.}
+% Equation 32
+\eqpage{\begin{aligned}
+\mathbb{E}\left[\mathbb{I}\{L>v\}-(1-q)\right]&=0, \\
+\mathbb{E}\left[e-v-\dfrac{(L-v)_+}{1-q}\right]&=0.
+\end{aligned}}
+% Equation 33
+\eqpage{z_{i,t}=[\mathrm{vec}(\widetilde X_{i,t}),\mathrm{vec}(M_{i,t}),P_{i,t}],\qquad \widehat Y^{\mathrm{lin}}_{i,t}=a+b^\top z_{i,t}.}
+% Equation 34
+\eqpage{\min_{a,b}\;\dfrac{1}{D}\sum_{t=1}^{D}\dfrac{1}{N_t}\sum_{i=1}^{N_t}\left(Y_{i,t}-a-b^\top z_{i,t}\right)^2+\lambda\Vert b\Vert_2^2.}
+% Equation 35
+\eqpage{u_{i,t}=z^{\mathrm{deep}}_{i,t}-\rho_t z^{\mathrm{lin}}_{i,t},\qquad \mathrm{IncIC}_t=\mathrm{Corr}_i(u_{i,t},Y_{i,t}).}
+\end{document}

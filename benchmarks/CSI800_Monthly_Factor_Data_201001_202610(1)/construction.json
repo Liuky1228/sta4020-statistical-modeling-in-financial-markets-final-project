@@ -1,0 +1,64 @@
+{
+  "universe": "Historical CSI 800; formation-date listed, non-ST securities with genuine closes and positive cap.",
+  "sort": "Monthly 2x3 sorts. Size median on formation universe; each characteristic uses its own 30/70 percentiles.",
+  "weights": "Prior-month formation total-cap weights fixed for the following calendar month's stock return.",
+  "account_rule": "Fiscal years enter at June close. Only information dates strictly before formation close.",
+  "HML": "High minus low parent book equity less preferred equity (where reported) over prior December market cap.",
+  "RMW": "Annual operating revenue less available cost of goods sold, selling, management and financing interest expenses, over consolidated equity less preferred equity (where reported). Comparable operating accounts require cost of sales and either selling or management detail. Missing expense lines contribute zero only for eligible reports; coverage of missing financing interest is recorded.",
+  "CMA": "Low minus high fiscal-year asset growth, requiring two positive annual asset values.",
+  "market": "CSI 800 total return less compounded project cash proxy.",
+  "SMB3": "Size spread from value sorts.",
+  "SMB5": "Average of the size spreads from value, profitability and investment sorts.",
+  "financial_version_join_match": 1.0,
+  "months": 202,
+  "last_factor_date": "2026-10-30 00:00:00",
+  "exception_marks": [
+    {
+      "month_end": "2010-02-26",
+      "symbol": "600607.XSHG",
+      "method": "last predecessor mark pending delivery"
+    },
+    {
+      "month_end": "2010-02-26",
+      "symbol": "600607.XSHG",
+      "method": "last finite mark; terminal price missing"
+    },
+    {
+      "month_end": "2011-02-28",
+      "symbol": "600553.XSHG",
+      "method": "last finite mark; terminal price missing"
+    },
+    {
+      "month_end": "2011-08-31",
+      "symbol": "600631.XSHG",
+      "method": "last finite mark; terminal price missing"
+    },
+    {
+      "month_end": "2012-02-29",
+      "symbol": "600102.XSHG",
+      "method": "last finite mark; terminal price missing"
+    },
+    {
+      "month_end": "2012-03-30",
+      "symbol": "600991.XSHG",
+      "method": "last finite mark; terminal price missing"
+    },
+    {
+      "month_end": "2015-05-29",
+      "symbol": "601299.XSHG",
+      "method": "last predecessor mark pending delivery"
+    },
+    {
+      "month_end": "2018-12-28",
+      "symbol": "600270.XSHG",
+      "method": "last predecessor mark pending delivery"
+    }
+  ],
+  "sources": {
+    "data/company_risk_inputs/raw/company_financial_versions.parquet": "485f73eb0a8e2187f0033b0e2866df6efc59315a472a60f3099e117bd8483833",
+    "data/ff_csi800/annual_ff_financial_versions.parquet": "36754052970e3521c925ba0011108c1e34f10fa66021507c159700c17ad0a9d8",
+    "data/rqdata_extension/linked/mcap_monthly_extended.parquet": "8cf092af7472e4beb44087e9c8eac0e2ae8cc99fb4545659c0a576ff57b60002",
+    "data/csi800_completion/model_inputs/benchmark_total_return_indices.parquet": "8e2d4771015f851dc471684940dc81596b6765037e719d14e7ba22a119cf5fed",
+    "data/csi800_completion/model_inputs/risk_free_proxy_daily.parquet": "22ba70ffad99ec3a0f77faf285d105609123207a7899576d3882ccc8950a50fa"
+  }
+}

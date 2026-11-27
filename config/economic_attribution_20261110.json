@@ -1,0 +1,11 @@
+{
+  "scope": "Retrospective accounting and economic case interpretation of frozen portfolios; no model refit, signal changes, or new trading rule",
+  "primary_period": ["2020-01-02", "2025-12-31"],
+  "confirmation_reported_separately": true,
+  "case_windows": "All calendar quarters are tabulated. Select primary-period cases mechanically: largest minimum advantage over both controls; highest deep quarterly return when beating both; smallest maximum advantage over both (a counterexample).",
+  "market_states": "Previous-close market features; high volatility threshold is the 75th percentile of unique 2018-2019 market-volatility dates",
+  "style_proxies": "Historical member cross sections, lagged characteristics, top/bottom 20%; small-large market cap, 63d winners-losers, 21d low-high volatility",
+  "style_proxy_caveat": "Descriptive gross return diagnostics, not published factors or executable portfolios. Groups formed from lagged known characteristics; next-day observable returns scored within groups, with coverage reported.",
+  "attribution": "Asset value changes less net trade cash flows less internal conversion transfers. Fees and cash interest separate. Scale each quarter asset PnL by that strategy's opening quarter NAV so components exactly reconcile the quarterly return difference.",
+  "interpretation": "Observed market state -> recorded forecast and holdings -> realized attribution -> explicitly labelled reasonable guess. No causal claim that a neural component learned a particular mechanism."
+}

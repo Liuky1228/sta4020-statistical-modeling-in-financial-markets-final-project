@@ -1,0 +1,19 @@
+# Core numerical stack
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14
+scipy>=1.11
+numba>=0.59
+
+# Return model (CUDA recommended)
+torch>=2.2
+
+# Portfolio optimization
+osqp>=0.6
+cvxpy>=1.4
+
+# Figures and report generation
+matplotlib>=3.8
+reportlab>=4.0
+pypdf>=4.0
+Pillow>=10.0

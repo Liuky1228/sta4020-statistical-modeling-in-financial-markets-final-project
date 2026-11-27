@@ -1,0 +1,8 @@
+{
+  "purpose": "Check a ranking-tuned full-history linear forecast in addition to the MSE-tuned forecast",
+  "reason": "Development MSE and RankIC favor different ridge penalties. A stock-selection comparison should not rely only on the strongly shrunken MSE choice.",
+  "selection": "Maximize equal-year mean validation RankIC over the same recorded development candidate fits (2018 and 2019), with labels complete within each year",
+  "test_returns_or_portfolio_results_used_for_selection": false,
+  "same_training_loss_and_data": true,
+  "fit_config": "config/linear_history_comparison_20261110.json"
+}

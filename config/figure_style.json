@@ -1,0 +1,15 @@
+{
+  "visible_language": "English",
+  "font_family": "Times New Roman",
+  "png_dpi": 300,
+  "vector_format": "svg",
+  "svg_text_editable": true,
+  "export_combined_and_individual_panels": true,
+  "font_size": 11,
+  "title_size": 14,
+  "body_text_color": "#171717",
+  "background": "white",
+  "grid_color": "#E7E7E7",
+  "baseline_period": "2020-2025",
+  "confirmation_end": "2026-11-06"
+}

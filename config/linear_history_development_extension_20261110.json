@@ -1,0 +1,7 @@
+{
+  "additional_ridge_candidates": [100.0, 1000.0, 10000.0, 100000.0],
+  "reason": "Initial development optimum was at the upper grid boundary (lambda=10). Check stronger regularization before any new linear test forecast is fit or evaluated.",
+  "only_development_results_used": true,
+  "training_objective_unchanged": true,
+  "fit_configuration": "config/linear_history_comparison_20261110.json"
+}
